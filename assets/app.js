@@ -1,4 +1,4 @@
-import { facets, validateData, readState, writeState, selectResources, safeMaterialURL } from './model.js';
+import { facets, translationLanguages, validateData, readState, writeState, selectResources, safeMaterialURL } from './model.js';
 const $ = selector => document.querySelector(selector);
 function el(tag, text, className) { const node = document.createElement(tag); if (text) node.textContent = text; if (className) node.className = className; return node; }
 function link(text, href, className) { const a = el('a', text, className); a.href = href; return a; }
@@ -35,7 +35,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && mo
 const page = document.body.dataset.page;
 async function load() {
   const status = $('#data-state');
-  status.replaceChildren(el('p', 'Loading demonstration resources…'));
+  status.replaceChildren(el('p', 'Loading resources…'));
   try {
     const response = await fetch(new URL('../data/resources.json', import.meta.url));
     if (!response.ok) throw new Error('Unable to fetch data');
@@ -61,7 +61,7 @@ function directory({ resources, taxonomy }) {
     $('#query').value = state.q; $('#sort').value = state.sort;
     for (const box of filters.querySelectorAll('input')) box.checked = state[box.name].includes(box.value);
     const selected = selectResources(resources, state, taxonomy);
-    $('#result-count').textContent = `${selected.length} of ${resources.length} demonstration resources`;
+    $('#result-count').textContent = `${selected.length} of ${resources.length} resources`;
     const chips = $('#chips'); chips.replaceChildren();
     function chip(text, remove) {
       const button = el('button', `Remove ${text} ×`); button.type = 'button';
@@ -90,24 +90,82 @@ function detail({ resources, taxonomy }) {
   $('#back-link').href = 'resources.html' + (backQuery ? '?' + backQuery : '');
   const target = $('#resource-detail'); target.replaceChildren(); target.hidden = false;
   const resource = resources.find(r => r.id === params.get('id'));
-  if (!resource) { target.append(el('h1', 'Resource not found'), el('p', 'This link has a missing or unknown resource ID. Browse the directory to choose a demonstration resource.'), link('Browse resources', 'resources.html', 'button')); return; }
-  document.title = `${resource.title} | Early Childhood Resource Guide`;
-  target.append(el('h1', resource.title));
+  if (!resource) { target.append(el('h1', 'Resource not found'), el('p', 'This link has a missing or unknown resource ID. Browse the directory to choose a resource.'), link('Browse resources', 'resources.html', 'button')); return; }
+  // Text that changes with the language toggle. Category tags stay in English
+  // because they match the site's filters.
+  const text = {}; const translated = [];
+  const tr = (node, key) => { text[key] = node; translated.push(node); return node; };
+  target.append(tr(el('h1'), 'title'));
+  const languages = Object.keys(resource.translations || {});
+  if (languages.length) target.append(languageToggle(['en', ...languages], lang => setLanguage(lang)));
   if (resource.isSample) target.append(el('p', 'Demonstration resource — not a verified resource. Sample materials are unavailable.', 'notice'));
-  target.append(el('p', resource.summary), el('p', resource.description));
+  target.append(tr(el('p'), 'summary'), tr(el('p'), 'description'));
   const metadata = el('dl', '', 'attributes');
   for (const [key, title] of Object.entries(facets)) { const term = el('dt', title); term.dataset.facet = key; metadata.append(term, categoryLinks(resource, key, taxonomy)); }
-  metadata.append(el('dt', 'Provider / attribution'), el('dd', resource.provider || 'Not specified'), el('dt', 'Last reviewed'), el('dd', resource.lastReviewed || 'Not reviewed')); target.append(metadata, el('h2', 'How to use this resource'), el('p', resource.instructions || 'Instructions not specified.'), el('h2', 'Materials'));
-  const materials = el('ul');
+  metadata.append(el('dt', 'Provider / attribution'), el('dd', resource.provider || 'Not specified'));
+  if (resource.lastReviewed) metadata.append(el('dt', 'Last reviewed'), el('dd', resource.lastReviewed));
+  target.append(metadata, tr(el('h2'), 'howTo'), tr(el('p'), 'instructions'), tr(el('h2'), 'materials'));
+  const materials = el('ul'); const materialLabels = []; const newTabNotes = [];
   for (const material of resource.materials || []) {
     const item = el('li'); const url = safeMaterialURL(material.url);
     if (resource.isSample || material.isPlaceholder || !url) item.textContent = `${material.label} — ${resource.isSample || material.isPlaceholder ? 'Sample material — unavailable in this prototype' : 'Material unavailable'}`;
-    else item.append(link(`Open ${material.label}`, url));
+    else {
+      // Materials live on other websites, so open them in a new tab and say so.
+      const external = link('', url, 'external-link');
+      const label = el('span'); materialLabels.push(label); translated.push(label); external.append(label);
+      if (/^https?:\/\//i.test(url)) {
+        external.target = '_blank'; external.rel = 'noopener noreferrer';
+        const icon = el('span', ' ↗', 'external-icon'); icon.setAttribute('aria-hidden', 'true');
+        const note = el('span', '', 'visually-hidden'); newTabNotes.push(note); translated.push(note);
+        external.append(icon, note);
+      }
+      item.append(external);
+    }
     materials.append(item);
   }
-  if (!materials.children.length) target.append(el('p', 'No materials specified.')); else target.append(materials);
+  if (!materials.children.length) target.append(tr(el('p'), 'noLink')); else target.append(materials);
+
+  function setLanguage(lang) {
+    const t = lang === 'en' ? {} : resource.translations[lang]; const ui = uiText[lang];
+    text.title.textContent = t.title || resource.title;
+    text.summary.textContent = t.summary || resource.summary;
+    text.description.textContent = t.description || resource.description;
+    text.instructions.textContent = t.instructions || resource.instructions || 'Instructions not specified.';
+    text.howTo.textContent = ui.howTo; text.materials.textContent = ui.materials;
+    if (text.noLink) text.noLink.textContent = ui.noLink;
+    materialLabels.forEach((label, i) => { label.textContent = (t.materials && t.materials[i]) || resource.materials[i].label; });
+    newTabNotes.forEach(note => { note.textContent = ui.newTab; });
+    for (const node of translated) if (lang === 'en') node.removeAttribute('lang'); else node.lang = lang;
+    document.title = `${text.title.textContent} | Early Childhood Resource Guide`;
+  }
+  const saved = savedLanguage();
+  setLanguage(languages.includes(saved) ? saved : 'en');
+  if (languages.includes(saved)) target.querySelectorAll('.lang-toggle button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === saved)));
 }
 if (page === 'resources' || page === 'resource' || (page === 'index' && $('#data-state'))) load();
+
+// ---- Resource page language toggle -----------------------------------------
+const uiText = {
+  en: { howTo: 'How to use this resource', materials: 'Materials', noLink: 'No public link is available yet.', newTab: ' (opens in a new tab)' },
+  es: { howTo: 'Cómo usar este recurso', materials: 'Materiales', noLink: 'Todavía no hay un enlace público disponible.', newTab: ' (se abre en una pestaña nueva)' },
+};
+const LANG_KEY = 'ecrg-resource-language';
+function savedLanguage() { try { return localStorage.getItem(LANG_KEY); } catch { return null; } }
+function languageToggle(langs, onChange) {
+  const group = el('div', '', 'lang-toggle'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Language / Idioma');
+  group.append(el('span', 'Read in / Leer en:', 'lang-toggle-label'));
+  for (const lang of langs) {
+    const button = el('button', translationLanguages[lang]); button.type = 'button'; button.lang = lang; button.dataset.lang = lang;
+    button.setAttribute('aria-pressed', String(lang === 'en'));
+    button.addEventListener('click', () => {
+      group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      try { localStorage.setItem(LANG_KEY, lang); } catch {}
+      onChange(lang);
+    });
+    group.append(button);
+  }
+  return group;
+}
 
 // One set of filters and cards serves both concepts and both browsing entry points.
 function buildFilters(target, taxonomy, onChange) {
