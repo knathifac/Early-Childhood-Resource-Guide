@@ -2,16 +2,25 @@ import { facets, validateData, readState, writeState, selectResources, safeMater
 const $ = selector => document.querySelector(selector);
 function el(tag, text, className) { const node = document.createElement(tag); if (text) node.textContent = text; if (className) node.className = className; return node; }
 function link(text, href, className) { const a = el('a', text, className); a.href = href; return a; }
+// One clickable category tag, shared by cards and the resource detail page.
+// The category name (Topic, Age group, …) is kept in the tooltip and for
+// screen readers; the colored dot (see data-facet in CSS) is a visual cue.
+function tagLink(key, tag, taxonomy) {
+  const label = taxonomy[key][tag];
+  const a = link(label, `resources.html?${new URLSearchParams({ [key]: tag })}`, 'tag');
+  a.dataset.facet = key; a.title = `${facets[key]}: ${label}`;
+  a.setAttribute('aria-label', `Browse resources with ${facets[key].toLowerCase()}: ${label}`);
+  return a;
+}
+function tagList(entries, taxonomy) {
+  const list = el('ul', '', 'tags');
+  for (const [key, tag] of entries) { const item = el('li'); item.append(tagLink(key, tag, taxonomy)); list.append(item); }
+  return list;
+}
 function categoryLinks(resource, key, taxonomy) {
   const value = el('dd');
-  for (const tag of resource[key] || []) {
-    if (value.childNodes.length) value.append(document.createTextNode(', '));
-    const params = new URLSearchParams({ [key]: tag });
-    const category = link(taxonomy[key][tag], `resources.html?${params}`);
-    category.setAttribute('aria-label', `Browse resources with ${facets[key].toLowerCase()}: ${taxonomy[key][tag]}`);
-    value.append(category);
-  }
-  if (!value.childNodes.length) value.textContent = 'Not specified';
+  const tags = (resource[key] || []).map(tag => [key, tag]);
+  if (tags.length) value.append(tagList(tags, taxonomy)); else value.textContent = 'Not specified';
   return value;
 }
 const mobile = window.matchMedia('(max-width: 760px)');
@@ -86,7 +95,8 @@ function detail({ resources, taxonomy }) {
   target.append(el('h1', resource.title));
   if (resource.isSample) target.append(el('p', 'Demonstration resource — not a verified resource. Sample materials are unavailable.', 'notice'));
   target.append(el('p', resource.summary), el('p', resource.description));
-  const metadata = el('dl'); for (const [key, title] of Object.entries(facets)) metadata.append(el('dt', title), categoryLinks(resource, key, taxonomy));
+  const metadata = el('dl', '', 'attributes');
+  for (const [key, title] of Object.entries(facets)) { const term = el('dt', title); term.dataset.facet = key; metadata.append(term, categoryLinks(resource, key, taxonomy)); }
   metadata.append(el('dt', 'Provider / attribution'), el('dd', resource.provider || 'Not specified'), el('dt', 'Last reviewed'), el('dd', resource.lastReviewed || 'Not reviewed')); target.append(metadata, el('h2', 'How to use this resource'), el('p', resource.instructions || 'Instructions not specified.'), el('h2', 'Materials'));
   const materials = el('ul');
   for (const material of resource.materials || []) {
@@ -102,7 +112,7 @@ if (page === 'resources' || page === 'resource' || (page === 'index' && $('#data
 // One set of filters and cards serves both concepts and both browsing entry points.
 function buildFilters(target, taxonomy, onChange) {
   for (const [key, label] of Object.entries(facets)) {
-    const group = el('fieldset'); group.append(el('legend', label));
+    const group = el('fieldset'); group.dataset.facet = key; group.append(el('legend', label));
     for (const [value, title] of Object.entries(taxonomy[key])) {
       const row = el('label', '', 'check-label'); const box = el('input');
       box.type = 'checkbox'; box.name = key; box.value = value;
@@ -112,12 +122,16 @@ function buildFilters(target, taxonomy, onChange) {
     target.append(group);
   }
 }
+// Cards show every category as one compact row of tags, without headings.
+function cardTags(resource, taxonomy) {
+  const list = tagList(Object.keys(facets).flatMap(key => (resource[key] || []).map(tag => [key, tag])), taxonomy);
+  list.setAttribute('aria-label', 'Categories');
+  return list;
+}
 function resourceCard(r, taxonomy, query = '', heading = 'h3') {
   const card = el('article', '', 'card');
   card.append(el('span', r.isSample ? 'Demonstration resource' : 'Resource', 'sample'), el(heading, r.title), el('p', r.summary));
-  const metadata = el('dl');
-  for (const key of Object.keys(facets)) metadata.append(el('dt', facets[key]), categoryLinks(r, key, taxonomy));
-  card.append(metadata);
+  card.append(cardTags(r, taxonomy));
   const params = new URLSearchParams({ id: r.id }); if (query) params.set('return', query);
   const view = link('View resource', `resource.html?${params}`, 'button');
   view.setAttribute('aria-label', `View resource: ${r.title}`); card.append(view);

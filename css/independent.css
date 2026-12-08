@@ -19,6 +19,7 @@
   --sage-soft: #e4eee7;      /* tint of sage for subtle surfaces */
   --cream-card: #ffffff;     /* clean card surface over off-white */
   --line-soft: #e3dccd;      /* soft warm border */
+  --purple: #7356a6;         /* Format category color (white check ~6:1) */
 
   /* Fonts — sleek, modern sans (Inter, loaded from Google Fonts in each page) */
   --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -159,6 +160,22 @@ h3 { letter-spacing: -0.01em; }
 .sample {
   background: var(--yellow);
   color: #4a3d20;
+}
+
+/* ---- Card tags: a palette color per category ---- */
+[data-facet="topics"] { --tag-dot: var(--teal); }
+[data-facet="ageGroups"] { --tag-dot: var(--coral); }
+[data-facet="languages"] { --tag-dot: var(--yellow); }
+[data-facet="audiences"] { --tag-dot: var(--sage); }
+[data-facet="formats"] { --tag-dot: var(--purple); }
+:root[data-theme="dark"] [data-facet="topics"] { --tag-dot: #6aa8b0; }
+:root[data-theme="dark"] [data-facet="formats"] { --tag-dot: #b6a2dc; }
+/* Dark check marks on the lighter dark-mode category colors. */
+:root[data-theme="dark"] fieldset[data-facet] input[type="checkbox"] { --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23121a1a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-facet="topics"] { --tag-dot: #6aa8b0; }
+  :root:not([data-theme="light"]) [data-facet="formats"] { --tag-dot: #b6a2dc; }
+  :root:not([data-theme="light"]) fieldset[data-facet] input[type="checkbox"] { --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23121a1a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 }
 
 /* ---- Filters: soft sage panel ---- */
