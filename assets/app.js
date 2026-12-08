@@ -1,17 +1,26 @@
-import { facets, validateData, readState, writeState, selectResources, safeMaterialURL } from './model.js';
+import { facets, translationLanguages, validateData, readState, writeState, selectResources, safeMaterialURL } from './model.js';
 const $ = selector => document.querySelector(selector);
 function el(tag, text, className) { const node = document.createElement(tag); if (text) node.textContent = text; if (className) node.className = className; return node; }
 function link(text, href, className) { const a = el('a', text, className); a.href = href; return a; }
+// One clickable category tag, shared by cards and the resource detail page.
+// The category name (Topic, Age group, …) is kept in the tooltip and for
+// screen readers; the colored dot (see data-facet in CSS) is a visual cue.
+function tagLink(key, tag, taxonomy) {
+  const label = taxonomy[key][tag];
+  const a = link(label, `resources.html?${new URLSearchParams({ [key]: tag })}`, 'tag');
+  a.dataset.facet = key; a.title = `${facets[key]}: ${label}`;
+  a.setAttribute('aria-label', `Browse resources with ${facets[key].toLowerCase()}: ${label}`);
+  return a;
+}
+function tagList(entries, taxonomy) {
+  const list = el('ul', '', 'tags');
+  for (const [key, tag] of entries) { const item = el('li'); item.append(tagLink(key, tag, taxonomy)); list.append(item); }
+  return list;
+}
 function categoryLinks(resource, key, taxonomy) {
   const value = el('dd');
-  for (const tag of resource[key] || []) {
-    if (value.childNodes.length) value.append(document.createTextNode(', '));
-    const params = new URLSearchParams({ [key]: tag });
-    const category = link(taxonomy[key][tag], `resources.html?${params}`);
-    category.setAttribute('aria-label', `Browse resources with ${facets[key].toLowerCase()}: ${taxonomy[key][tag]}`);
-    value.append(category);
-  }
-  if (!value.childNodes.length) value.textContent = 'Not specified';
+  const tags = (resource[key] || []).map(tag => [key, tag]);
+  if (tags.length) value.append(tagList(tags, taxonomy)); else value.textContent = 'Not specified';
   return value;
 }
 const mobile = window.matchMedia('(max-width: 760px)');
@@ -26,7 +35,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && mo
 const page = document.body.dataset.page;
 async function load() {
   const status = $('#data-state');
-  status.replaceChildren(el('p', 'Loading demonstration resources…'));
+  status.replaceChildren(el('p', 'Loading resources…'));
   try {
     const response = await fetch(new URL('../data/resources.json', import.meta.url));
     if (!response.ok) throw new Error('Unable to fetch data');
@@ -52,7 +61,7 @@ function directory({ resources, taxonomy }) {
     $('#query').value = state.q; $('#sort').value = state.sort;
     for (const box of filters.querySelectorAll('input')) box.checked = state[box.name].includes(box.value);
     const selected = selectResources(resources, state, taxonomy);
-    $('#result-count').textContent = `${selected.length} of ${resources.length} demonstration resources`;
+    $('#result-count').textContent = `${selected.length} of ${resources.length} resources`;
     const chips = $('#chips'); chips.replaceChildren();
     function chip(text, remove) {
       const button = el('button', `Remove ${text} ×`); button.type = 'button';
@@ -81,28 +90,87 @@ function detail({ resources, taxonomy }) {
   $('#back-link').href = 'resources.html' + (backQuery ? '?' + backQuery : '');
   const target = $('#resource-detail'); target.replaceChildren(); target.hidden = false;
   const resource = resources.find(r => r.id === params.get('id'));
-  if (!resource) { target.append(el('h1', 'Resource not found'), el('p', 'This link has a missing or unknown resource ID. Browse the directory to choose a demonstration resource.'), link('Browse resources', 'resources.html', 'button')); return; }
-  document.title = `${resource.title} | Early Childhood Resource Guide`;
-  target.append(el('h1', resource.title));
+  if (!resource) { target.append(el('h1', 'Resource not found'), el('p', 'This link has a missing or unknown resource ID. Browse the directory to choose a resource.'), link('Browse resources', 'resources.html', 'button')); return; }
+  // Text that changes with the language toggle. Category tags stay in English
+  // because they match the site's filters.
+  const text = {}; const translated = [];
+  const tr = (node, key) => { text[key] = node; translated.push(node); return node; };
+  target.append(tr(el('h1'), 'title'));
+  const languages = Object.keys(resource.translations || {});
+  if (languages.length) target.append(languageToggle(['en', ...languages], lang => setLanguage(lang)));
   if (resource.isSample) target.append(el('p', 'Demonstration resource — not a verified resource. Sample materials are unavailable.', 'notice'));
-  target.append(el('p', resource.summary), el('p', resource.description));
-  const metadata = el('dl'); for (const [key, title] of Object.entries(facets)) metadata.append(el('dt', title), categoryLinks(resource, key, taxonomy));
-  metadata.append(el('dt', 'Provider / attribution'), el('dd', resource.provider || 'Not specified'), el('dt', 'Last reviewed'), el('dd', resource.lastReviewed || 'Not reviewed')); target.append(metadata, el('h2', 'How to use this resource'), el('p', resource.instructions || 'Instructions not specified.'), el('h2', 'Materials'));
-  const materials = el('ul');
+  target.append(tr(el('p'), 'summary'), tr(el('p'), 'description'));
+  const metadata = el('dl', '', 'attributes');
+  for (const [key, title] of Object.entries(facets)) { const term = el('dt', title); term.dataset.facet = key; metadata.append(term, categoryLinks(resource, key, taxonomy)); }
+  metadata.append(el('dt', 'Provider / attribution'), el('dd', resource.provider || 'Not specified'));
+  if (resource.lastReviewed) metadata.append(el('dt', 'Last reviewed'), el('dd', resource.lastReviewed));
+  target.append(metadata, tr(el('h2'), 'howTo'), tr(el('p'), 'instructions'), tr(el('h2'), 'materials'));
+  const materials = el('ul'); const materialLabels = []; const newTabNotes = [];
   for (const material of resource.materials || []) {
     const item = el('li'); const url = safeMaterialURL(material.url);
     if (resource.isSample || material.isPlaceholder || !url) item.textContent = `${material.label} — ${resource.isSample || material.isPlaceholder ? 'Sample material — unavailable in this prototype' : 'Material unavailable'}`;
-    else item.append(link(`Open ${material.label}`, url));
+    else {
+      // Materials live on other websites, so open them in a new tab and say so.
+      const external = link('', url, 'external-link');
+      const label = el('span'); materialLabels.push(label); translated.push(label); external.append(label);
+      if (/^https?:\/\//i.test(url)) {
+        external.target = '_blank'; external.rel = 'noopener noreferrer';
+        const icon = el('span', ' ↗', 'external-icon'); icon.setAttribute('aria-hidden', 'true');
+        const note = el('span', '', 'visually-hidden'); newTabNotes.push(note); translated.push(note);
+        external.append(icon, note);
+      }
+      item.append(external);
+    }
     materials.append(item);
   }
-  if (!materials.children.length) target.append(el('p', 'No materials specified.')); else target.append(materials);
+  if (!materials.children.length) target.append(tr(el('p'), 'noLink')); else target.append(materials);
+
+  function setLanguage(lang) {
+    const t = lang === 'en' ? {} : resource.translations[lang]; const ui = uiText[lang];
+    text.title.textContent = t.title || resource.title;
+    text.summary.textContent = t.summary || resource.summary;
+    text.description.textContent = t.description || resource.description;
+    text.instructions.textContent = t.instructions || resource.instructions || 'Instructions not specified.';
+    text.howTo.textContent = ui.howTo; text.materials.textContent = ui.materials;
+    if (text.noLink) text.noLink.textContent = ui.noLink;
+    materialLabels.forEach((label, i) => { label.textContent = (t.materials && t.materials[i]) || resource.materials[i].label; });
+    newTabNotes.forEach(note => { note.textContent = ui.newTab; });
+    for (const node of translated) if (lang === 'en') node.removeAttribute('lang'); else node.lang = lang;
+    document.title = `${text.title.textContent} | Early Childhood Resource Guide`;
+  }
+  const saved = savedLanguage();
+  setLanguage(languages.includes(saved) ? saved : 'en');
+  if (languages.includes(saved)) target.querySelectorAll('.lang-toggle button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === saved)));
 }
 if (page === 'resources' || page === 'resource' || (page === 'index' && $('#data-state'))) load();
+
+// ---- Resource page language toggle -----------------------------------------
+const uiText = {
+  en: { howTo: 'How to use this resource', materials: 'Materials', noLink: 'No public link is available yet.', newTab: ' (opens in a new tab)' },
+  es: { howTo: 'Cómo usar este recurso', materials: 'Materiales', noLink: 'Todavía no hay un enlace público disponible.', newTab: ' (se abre en una pestaña nueva)' },
+};
+const LANG_KEY = 'ecrg-resource-language';
+function savedLanguage() { try { return localStorage.getItem(LANG_KEY); } catch { return null; } }
+function languageToggle(langs, onChange) {
+  const group = el('div', '', 'lang-toggle'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Language / Idioma');
+  group.append(el('span', 'Read in / Leer en:', 'lang-toggle-label'));
+  for (const lang of langs) {
+    const button = el('button', translationLanguages[lang]); button.type = 'button'; button.lang = lang; button.dataset.lang = lang;
+    button.setAttribute('aria-pressed', String(lang === 'en'));
+    button.addEventListener('click', () => {
+      group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      try { localStorage.setItem(LANG_KEY, lang); } catch {}
+      onChange(lang);
+    });
+    group.append(button);
+  }
+  return group;
+}
 
 // One set of filters and cards serves both concepts and both browsing entry points.
 function buildFilters(target, taxonomy, onChange) {
   for (const [key, label] of Object.entries(facets)) {
-    const group = el('fieldset'); group.append(el('legend', label));
+    const group = el('fieldset'); group.dataset.facet = key; group.append(el('legend', label));
     for (const [value, title] of Object.entries(taxonomy[key])) {
       const row = el('label', '', 'check-label'); const box = el('input');
       box.type = 'checkbox'; box.name = key; box.value = value;
@@ -112,12 +180,16 @@ function buildFilters(target, taxonomy, onChange) {
     target.append(group);
   }
 }
+// Cards show every category as one compact row of tags, without headings.
+function cardTags(resource, taxonomy) {
+  const list = tagList(Object.keys(facets).flatMap(key => (resource[key] || []).map(tag => [key, tag])), taxonomy);
+  list.setAttribute('aria-label', 'Categories');
+  return list;
+}
 function resourceCard(r, taxonomy, query = '', heading = 'h3') {
   const card = el('article', '', 'card');
   card.append(el('span', r.isSample ? 'Demonstration resource' : 'Resource', 'sample'), el(heading, r.title), el('p', r.summary));
-  const metadata = el('dl');
-  for (const key of Object.keys(facets)) metadata.append(el('dt', facets[key]), categoryLinks(r, key, taxonomy));
-  card.append(metadata);
+  card.append(cardTags(r, taxonomy));
   const params = new URLSearchParams({ id: r.id }); if (query) params.set('return', query);
   const view = link('View resource', `resource.html?${params}`, 'button');
   view.setAttribute('aria-label', `View resource: ${r.title}`); card.append(view);

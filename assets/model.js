@@ -1,4 +1,15 @@
 export const facets = { topics: 'Topic', ageGroups: 'Age group', languages: 'Language', audiences: 'Audience', formats: 'Format' };
+// Optional per-resource translations, e.g. { es: { title, summary, description,
+// instructions, materials: [labels in the same order as resource.materials] } }.
+export const translationLanguages = { en: 'English', es: 'Español' };
+const translatedFields = ['title', 'summary', 'description', 'instructions'];
+function validTranslations(r) {
+  const t = r.translations;
+  if (typeof t !== 'object' || Array.isArray(t)) return false;
+  return Object.entries(t).every(([lang, text]) => lang !== 'en' && Object.hasOwn(translationLanguages, lang) && text && typeof text === 'object'
+    && translatedFields.every(k => text[k] == null || (typeof text[k] === 'string' && text[k].trim()))
+    && (text.materials == null || (Array.isArray(text.materials) && text.materials.length === (r.materials || []).length && text.materials.every(l => typeof l === 'string' && l.trim()))));
+}
 export function validateData(data) {
   if (!data || !data.taxonomy || !Array.isArray(data.resources)) throw new Error('Invalid collection');
   for (const key of Object.keys(facets)) {
@@ -12,6 +23,7 @@ export function validateData(data) {
     for (const key of Object.keys(facets)) {
       if (r[key] != null && (!Array.isArray(r[key]) || !r[key].every(v => Object.hasOwn(data.taxonomy[key], v)))) throw new Error('Unknown metadata');
     }
+    if (r.translations != null && !validTranslations(r)) throw new Error('Invalid translations');
     if (typeof r.isSample !== 'boolean' || (r.materials != null && (!Array.isArray(r.materials) || !r.materials.every(m => m && typeof m.label === 'string' && typeof m.isPlaceholder === 'boolean' && (m.url == null || typeof m.url === 'string'))))) throw new Error('Invalid materials');
   }
   return data;

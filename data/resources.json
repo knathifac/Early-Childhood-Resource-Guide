@@ -2,13 +2,15 @@
   "taxonomy": {
     "topics": {
       "mathematics": "Mathematics",
-      "literacy": "Literacy",
-      "social-emotional": "Social-emotional Learning"
+      "literacy": "Language and Literacy",
+      "social-emotional": "Social-emotional Learning",
+      "motor-cognitive": "Motor and Cognitive",
+      "policy": "Policy"
     },
     "ageGroups": {
       "birth-3": "Birth–3",
       "pre-kindergarten": "Pre-kindergarten",
-      "kindergarten": "Kindergarten"
+      "kindergarten": "Kindergarten–Grade 2"
     },
     "languages": {
       "english": "English",
@@ -17,93 +19,24 @@
     "audiences": {
       "families": "Families",
       "educators": "Educators / Practitioners",
-      "researchers": "Researchers"
+      "policymakers": "Policymakers"
     },
     "formats": {
+      "guide": "Guide or Tips",
       "game": "Game",
       "video": "Video",
-      "link": "Link",
-      "pdf": "PDF",
-      "text": "Text",
-      "image": "Image",
-      "slides": "Slides"
+      "interactive": "Interactive / Web",
+      "app": "App or Tool",
+      "book": "Book",
+      "article": "Article"
     }
   },
   "resources": [
     {
-      "id": "sample-counting-together",
-      "title": "Counting Together — Sample",
-      "summary": "An illustrative adult-guided counting activity.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "mathematics"
-      ],
-      "ageGroups": [
-        "pre-kindergarten"
-      ],
-      "languages": [
-        "english",
-        "spanish"
-      ],
-      "audiences": [
-        "families",
-        "educators"
-      ],
-      "formats": [
-        "pdf"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "PDF material",
-          "format": "pdf",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null,
-      "featured": true
-    },
-    {
-      "id": "sample-shape-hunt",
-      "title": "Shape Hunt — Sample",
-      "summary": "A demonstration game about noticing shapes.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "mathematics"
-      ],
-      "ageGroups": [
-        "kindergarten"
-      ],
-      "languages": [
-        "english"
-      ],
-      "audiences": [
-        "families"
-      ],
-      "formats": [
-        "game"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Game material",
-          "format": "game",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-pattern-cards",
-      "title": "Pattern Cards — Sample",
-      "summary": "Example picture cards for exploring patterns.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
+      "id": "math-tips-parents-teachers",
+      "title": "Math Tips for Parents and Teachers",
+      "summary": "Tip sheets for parents and teachers on supporting young children's math learning.",
+      "description": "Links to several parent- and teacher-facing math tip sheets from Vanderbilt's Children's Learning Lab.",
       "topics": [
         "mathematics"
       ],
@@ -112,144 +45,6 @@
         "kindergarten"
       ],
       "languages": [
-        "spanish"
-      ],
-      "audiences": [
-        "educators"
-      ],
-      "formats": [
-        "image"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Image material",
-          "format": "image",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-number-talk",
-      "title": "Number Talk — Sample",
-      "summary": "An example outline for a conversation about numbers.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "mathematics"
-      ],
-      "ageGroups": [
-        "kindergarten"
-      ],
-      "languages": [
-        "english"
-      ],
-      "audiences": [
-        "educators",
-        "researchers"
-      ],
-      "formats": [
-        "slides"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Slides material",
-          "format": "slides",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-size-and-space",
-      "title": "Size and Space — Sample",
-      "summary": "A sample description of noticing size with an adult.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "mathematics"
-      ],
-      "ageGroups": [
-        "birth-3"
-      ],
-      "languages": [
-        "english",
-        "spanish"
-      ],
-      "audiences": [
-        "families"
-      ],
-      "formats": [
-        "text"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Text material",
-          "format": "text",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-story-time",
-      "title": "Shared Story Time — Sample",
-      "summary": "An illustrative outline for reading together.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "literacy"
-      ],
-      "ageGroups": [
-        "birth-3",
-        "pre-kindergarten"
-      ],
-      "languages": [
-        "english",
-        "spanish"
-      ],
-      "audiences": [
-        "families",
-        "educators"
-      ],
-      "formats": [
-        "pdf"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "PDF material",
-          "format": "pdf",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null,
-      "featured": true
-    },
-    {
-      "id": "sample-rhyme-play",
-      "title": "Rhyme Play — Sample",
-      "summary": "A placeholder demonstration of an adult-led rhyming game.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "literacy"
-      ],
-      "ageGroups": [
-        "pre-kindergarten"
-      ],
-      "languages": [
         "english"
       ],
       "audiences": [
@@ -257,272 +52,63 @@
         "educators"
       ],
       "formats": [
-        "game"
+        "guide"
       ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
+      "provider": "Submitted by PI: Rittle-Johnson",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
       "materials": [
         {
-          "label": "Game material",
-          "format": "game",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-picture-talk",
-      "title": "Picture Talk — Sample",
-      "summary": "Example prompts for talking about a picture.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "literacy"
-      ],
-      "ageGroups": [
-        "birth-3"
-      ],
-      "languages": [
-        "spanish"
-      ],
-      "audiences": [
-        "families"
-      ],
-      "formats": [
-        "image"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Image material",
-          "format": "image",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-letter-exploration",
-      "title": "Letter Exploration — Sample",
-      "summary": "A sample video listing about exploring letters.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "literacy"
-      ],
-      "ageGroups": [
-        "kindergarten"
-      ],
-      "languages": [
-        "english"
-      ],
-      "audiences": [
-        "educators"
-      ],
-      "formats": [
-        "video"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Video material",
-          "format": "video",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-reading-observations",
-      "title": "Reading Observations — Sample",
-      "summary": "A demonstration reference listing for discussing reading routines.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "literacy"
-      ],
-      "ageGroups": [
-        "pre-kindergarten",
-        "kindergarten"
-      ],
-      "languages": [
-        "english",
-        "spanish"
-      ],
-      "audiences": [
-        "researchers",
-        "educators"
-      ],
-      "formats": [
-        "link"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Link material",
+          "label": "Children's Learning Lab: teacher and parent resources",
           "format": "link",
-          "url": null,
-          "isPlaceholder": true
+          "url": "https://lab.vanderbilt.edu/childrens-learning-lab/teacher-and-parent-resources/",
+          "isPlaceholder": false
         }
       ],
-      "isSample": true,
+      "isSample": false,
       "lastReviewed": null
     },
     {
-      "id": "sample-naming-feelings",
-      "title": "Naming Feelings — Sample",
-      "summary": "Example cards for a conversation about feelings.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
+      "id": "patterning-practice-guide",
+      "title": "Patterning Practice Guide",
+      "summary": "A patterning practice guide for parents and teachers of 3- to 6-year-olds.",
+      "description": "Practice guide for parents and teachers of 3- to 6-year-old children.",
       "topics": [
-        "social-emotional"
-      ],
-      "ageGroups": [
-        "birth-3",
-        "pre-kindergarten"
-      ],
-      "languages": [
-        "english",
-        "spanish"
-      ],
-      "audiences": [
-        "families",
-        "educators"
-      ],
-      "formats": [
-        "pdf"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "PDF material",
-          "format": "pdf",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null,
-      "featured": true
-    },
-    {
-      "id": "sample-taking-turns",
-      "title": "Taking Turns — Sample",
-      "summary": "An illustrative game listing about sharing turns.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "social-emotional"
+        "mathematics"
       ],
       "ageGroups": [
         "pre-kindergarten",
         "kindergarten"
       ],
       "languages": [
-        "spanish"
+        "english"
       ],
       "audiences": [
         "families",
         "educators"
       ],
       "formats": [
-        "game"
+        "guide"
       ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
+      "provider": "Submitted by PI: Rittle-Johnson",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
       "materials": [
         {
-          "label": "Game material",
-          "format": "game",
-          "url": null,
-          "isPlaceholder": true
+          "label": "Patterning tips for parents and teachers (web page)",
+          "format": "link",
+          "url": "https://lab.vanderbilt.edu/childrens-learning-lab/teacher-and-parent-resources/patterning-tips-for-parents-and-teachers/",
+          "isPlaceholder": false
         }
       ],
-      "isSample": true,
+      "isSample": false,
       "lastReviewed": null
     },
     {
-      "id": "sample-daily-routines",
-      "title": "Daily Routines — Sample",
-      "summary": "An example visual sequence for discussing everyday routines.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
+      "id": "emt-en-espanol-manual-para-padres",
+      "title": "EMT en Español: Manual para Padres",
+      "summary": "A Spanish-language parent manual of naturalistic language intervention strategies.",
+      "description": "This manual is intended for Latino and Spanish-speaking parents of children with language delays ages 24–48 months.",
       "topics": [
-        "social-emotional"
-      ],
-      "ageGroups": [
-        "birth-3"
-      ],
-      "languages": [
-        "english"
-      ],
-      "audiences": [
-        "families"
-      ],
-      "formats": [
-        "image"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Image material",
-          "format": "image",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-classroom-conversations",
-      "title": "Classroom Conversations — Sample",
-      "summary": "A sample presentation listing about group conversations.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "social-emotional",
         "literacy"
-      ],
-      "ageGroups": [
-        "kindergarten"
-      ],
-      "languages": [
-        "english",
-        "spanish"
-      ],
-      "audiences": [
-        "educators",
-        "researchers"
-      ],
-      "formats": [
-        "slides"
-      ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
-      "materials": [
-        {
-          "label": "Slides material",
-          "format": "slides",
-          "url": null,
-          "isPlaceholder": true
-        }
-      ],
-      "isSample": true,
-      "lastReviewed": null
-    },
-    {
-      "id": "sample-learning-together",
-      "title": "Learning Together — Sample",
-      "summary": "A sample video listing about adult-child learning interactions.",
-      "description": "Demonstration content for reviewing the resource guide. This listing does not represent a verified educational resource.",
-      "topics": [
-        "social-emotional",
-        "mathematics"
       ],
       "ageGroups": [
         "birth-3",
@@ -532,23 +118,349 @@
         "spanish"
       ],
       "audiences": [
-        "families",
-        "researchers"
+        "families"
       ],
       "formats": [
-        "video"
+        "guide"
       ],
-      "provider": null,
-      "instructions": "Sample guidance only: use this listing to review the information shown before choosing a resource. Actual use instructions are pending approved content.",
+      "provider": "Submitted by PI: Peredo",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
       "materials": [
         {
-          "label": "Video material",
-          "format": "video",
-          "url": null,
-          "isPlaceholder": true
+          "label": "EMT en Español manual (LDbase)",
+          "format": "link",
+          "url": "https://ldbase.org/documents/d4eae8c2-20b7-432b-aa2c-906a7c1851c4",
+          "isPlaceholder": false
         }
       ],
-      "isSample": true,
+      "isSample": false,
+      "lastReviewed": null,
+      "featured": true,
+      "translations": {
+        "es": {
+          "title": "EMT en Español: Manual para Padres",
+          "summary": "Un manual en español para padres con estrategias naturalistas de intervención del lenguaje.",
+          "description": "Este manual está dirigido a padres latinos e hispanohablantes de niños de 24 a 48 meses con retrasos en el lenguaje.",
+          "instructions": "Este recurso se encuentra en un sitio web externo. Use los enlaces de la sección Materiales para abrirlo en una pestaña nueva.",
+          "materials": [
+            "Manual EMT en Español (LDbase)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dreme-math-plus-activities",
+      "title": "DREME Math Plus Activities for Preschool",
+      "summary": "Playful preschool activities that build children's math and executive function skills.",
+      "description": "Created by leading scholars in the field of early childhood education and with input from teachers, these playful and engaging preschool activities promote young children’s math and executive function skills. Dr. Durkin's team at VU was involved in the creation and testing of activities for center/small group time and routine/transition time during the preschool day. The activities were developed in partnership with teachers and researchers from across the country, use materials found in most classrooms, and include tips for modifications and engagement. Early findings show the activities have led to greater teacher confidence in early math instruction. Current research is exploring outcomes connected to children's math knowledge. The activities include printable materials and short How-To videos. Some of the activities have been translated into Spanish. Anecdotally, several teachers have reported successfully sharing the activities with parents to try at home.",
+      "topics": [
+        "mathematics"
+      ],
+      "ageGroups": [
+        "pre-kindergarten"
+      ],
+      "languages": [
+        "english",
+        "spanish"
+      ],
+      "audiences": [
+        "educators"
+      ],
+      "formats": [
+        "game",
+        "video"
+      ],
+      "provider": "Submitted by PI: Durkin",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
+      "materials": [
+        {
+          "label": "Center time activities",
+          "format": "link",
+          "url": "https://preschoolmath.stanford.edu/center-time/",
+          "isPlaceholder": false
+        },
+        {
+          "label": "Math Moments (routine and transition time)",
+          "format": "link",
+          "url": "https://preschoolmath.stanford.edu/mathmoments/",
+          "isPlaceholder": false
+        }
+      ],
+      "isSample": false,
+      "lastReviewed": null,
+      "featured": true,
+      "translations": {
+        "es": {
+          "title": "Actividades DREME Math Plus para preescolar",
+          "summary": "Actividades lúdicas para preescolar que fortalecen las habilidades matemáticas y de función ejecutiva de los niños.",
+          "description": "Creadas por destacados investigadores en el campo de la educación infantil y con aportes de maestros, estas actividades lúdicas y atractivas para preescolar promueven las habilidades matemáticas y de función ejecutiva de los niños pequeños. El equipo de la Dra. Durkin en la Universidad Vanderbilt participó en la creación y evaluación de actividades para el tiempo en centros o en grupos pequeños y para los momentos de rutina y transición durante el día en preescolar. Las actividades se desarrollaron en colaboración con maestros e investigadores de todo el país, utilizan materiales que se encuentran en la mayoría de los salones de clase e incluyen sugerencias para adaptarlas y mantener la participación. Los primeros resultados muestran que las actividades han aumentado la confianza de los maestros en la enseñanza temprana de las matemáticas. Las investigaciones actuales exploran los resultados relacionados con el conocimiento matemático de los niños. Las actividades incluyen materiales imprimibles y videos breves con instrucciones. Algunas de las actividades se han traducido al español. Varios maestros han comentado que han compartido las actividades con éxito con las familias para que las practiquen en casa.",
+          "instructions": "Este recurso se encuentra en un sitio web externo. Use los enlaces de la sección Materiales para abrirlo en una pestaña nueva.",
+          "materials": [
+            "Actividades para el tiempo en centros",
+            "Math Moments (rutinas y transiciones)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "libritos-disfrutando-con-mi-bebe",
+      "title": "Libritos: Disfrutando con mi bebé",
+      "summary": "Interactive online modules and handouts for sharing Spanish-language books with toddlers.",
+      "description": "Early book sharing intervention materials. Includes handouts with specific vocabulary and short sentences parents can model for 5 different Spanish-language books, and video examples of strategies to interact with young toddlers with books.",
+      "topics": [
+        "literacy"
+      ],
+      "ageGroups": [
+        "birth-3"
+      ],
+      "languages": [
+        "spanish"
+      ],
+      "audiences": [
+        "families"
+      ],
+      "formats": [
+        "interactive",
+        "video"
+      ],
+      "provider": "Submitted by PI: Peredo",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
+      "materials": [
+        {
+          "label": "Libritos modules and handouts (Canva)",
+          "format": "link",
+          "url": "https://www.canva.com/design/DAGApe27DEQ/fmCzf4sn4zB7qvxfOUdkrg/view?utm_content=DAGApe27DEQ&utm_campaign=designshare&utm_medium=link&utm_source=editor",
+          "isPlaceholder": false
+        }
+      ],
+      "isSample": false,
+      "lastReviewed": null,
+      "translations": {
+        "es": {
+          "title": "Libritos: Disfrutando con mi bebé",
+          "summary": "Módulos interactivos en línea y folletos para compartir libros en español con niños pequeños.",
+          "description": "Materiales de intervención para compartir libros desde temprana edad. Incluyen folletos con vocabulario específico y oraciones cortas que los padres pueden usar como modelo con 5 libros diferentes en español, además de videos con ejemplos de estrategias para interactuar con niños pequeños por medio de los libros.",
+          "instructions": "Este recurso se encuentra en un sitio web externo. Use los enlaces de la sección Materiales para abrirlo en una pestaña nueva.",
+          "materials": [
+            "Módulos y folletos de Libritos (Canva)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dreme-math-observer-app",
+      "title": "DREME Math Observer App",
+      "summary": "A free classroom observation and reflection app for early and elementary math.",
+      "description": "The Development and Research in Early Math Education (DREME) Math Observer is a free app to support teachers of early and elementary math. It is a classroom observation and reflection tool made for instructional coaches, school and district leaders, and teachers. It fits seamlessly into existing coaching cycles, provides research-based “look-fors” and helps capture evidence, and guides reflection and next steps. You can collect and summarize notes, track which parts of the lesson are most engaging, record photos of unique strategies, and track trends over time. After each lesson, you get guiding questions based on what you saw, so you and your teacher can build on the great practices they are already doing, and brainstorm about new things to try. The app is available for free download to Apple and Android devices, with links available on the lab website.",
+      "topics": [
+        "mathematics",
+        "policy"
+      ],
+      "ageGroups": [
+        "pre-kindergarten",
+        "kindergarten"
+      ],
+      "languages": [
+        "english"
+      ],
+      "audiences": [
+        "educators"
+      ],
+      "formats": [
+        "app"
+      ],
+      "provider": "Submitted by PI: Durkin",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
+      "materials": [
+        {
+          "label": "DREME Math Observer (lab website with app downloads)",
+          "format": "link",
+          "url": "https://lab.vanderbilt.edu/dremeobserver/",
+          "isPlaceholder": false
+        }
+      ],
+      "isSample": false,
+      "lastReviewed": null
+    },
+    {
+      "id": "dreme-early-math-network",
+      "title": "Development and Research in Early Math Education (DREME)",
+      "summary": "Early math resources for families, teachers, teacher educators, and policymakers.",
+      "description": "DREME seeks to improve young children’s opportunities to develop math skills and advance the field of early mathematics research. Its website includes many early math resources, developed by a network of experts from across the country, for families, teachers, teacher educators, and policymakers.",
+      "topics": [
+        "mathematics"
+      ],
+      "ageGroups": [
+        "pre-kindergarten"
+      ],
+      "languages": [
+        "english",
+        "spanish"
+      ],
+      "audiences": [
+        "families",
+        "educators",
+        "policymakers"
+      ],
+      "formats": [
+        "guide"
+      ],
+      "provider": "Submitted by PI: Durkin",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
+      "materials": [
+        {
+          "label": "DREME website",
+          "format": "link",
+          "url": "https://dreme.stanford.edu/",
+          "isPlaceholder": false
+        }
+      ],
+      "isSample": false,
+      "lastReviewed": null,
+      "translations": {
+        "es": {
+          "title": "Desarrollo e Investigación en la Educación Matemática Temprana (DREME)",
+          "summary": "Recursos de matemáticas tempranas para familias, maestros, formadores de docentes y responsables de políticas.",
+          "description": "DREME busca mejorar las oportunidades de los niños pequeños para desarrollar habilidades matemáticas y avanzar en el campo de la investigación sobre las matemáticas tempranas. Su sitio web incluye muchos recursos de matemáticas tempranas, desarrollados por una red de expertos de todo el país, para familias, maestros, formadores de docentes y responsables de políticas.",
+          "instructions": "Este recurso se encuentra en un sitio web externo. Use los enlaces de la sección Materiales para abrirlo en una pestaña nueva.",
+          "materials": [
+            "Sitio web de DREME"
+          ]
+        }
+      }
+    },
+    {
+      "id": "retrieval-based-learning-guide",
+      "title": "How to Implement Retrieval-Based Learning in Early Childhood Education",
+      "summary": "A guide for teachers on using retrieval-based learning with young children.",
+      "description": "A guide for teachers on implementing retrieval-based learning (practice recalling information) in early childhood classrooms.",
+      "topics": [
+        "literacy"
+      ],
+      "ageGroups": [
+        "kindergarten"
+      ],
+      "languages": [
+        "english"
+      ],
+      "audiences": [
+        "educators"
+      ],
+      "formats": [
+        "guide"
+      ],
+      "provider": "Submitted by PI: Fazio",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
+      "materials": [
+        {
+          "label": "Retrieval Practice library",
+          "format": "link",
+          "url": "https://www.retrievalpractice.org/library",
+          "isPlaceholder": false
+        }
+      ],
+      "isSample": false,
+      "lastReviewed": null
+    },
+    {
+      "id": "child-studies-group-research-registry",
+      "title": "Child Studies Group Research Registry",
+      "summary": "Families can sign up to take part in child development research at Vanderbilt.",
+      "description": "The Child Studies Group is a team of twelve (and counting) faculty in the Department of Psychology and Human Development at Vanderbilt University’s Peabody College who are working to better understand child development from infancy to adolescence. We are particularly interested in children’s growth in the context of the families, schools, neighborhoods and cultures in which they live. Our work relies on voluntary participation from parents and children of all ages, and we invite all families to join us! Families can sign up online to receive more information about our studies.",
+      "topics": [
+        "literacy",
+        "mathematics",
+        "motor-cognitive",
+        "social-emotional"
+      ],
+      "ageGroups": [
+        "birth-3",
+        "pre-kindergarten",
+        "kindergarten"
+      ],
+      "languages": [
+        "english"
+      ],
+      "audiences": [
+        "families",
+        "educators"
+      ],
+      "formats": [
+        "interactive"
+      ],
+      "provider": "Submitted by PI: Hoch",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
+      "materials": [
+        {
+          "label": "Research registry sign-up",
+          "format": "link",
+          "url": "https://peabodycsg.app.vanderbilt.edu/csg/nlogon/signup",
+          "isPlaceholder": false
+        }
+      ],
+      "isSample": false,
+      "lastReviewed": null,
+      "featured": true
+    },
+    {
+      "id": "so-much-more-than-the-abcs",
+      "title": "So Much More than the ABCs: The Early Phases of Reading and Writing (Revised)",
+      "summary": "A book for educators and families on supporting early reading and writing from birth to kindergarten.",
+      "description": "The book is an accessible resource about the ways to support language and literacy (early reading and writing behaviors) in children from birth to K. The content is easy to read, contains examples of adult/child interactions, explains materials and activities/games, explains research-based evidence for recommendations, anchors strategies and recommendations to knowledge of child development, uses photographs of children in action, and contains numerous examples of children's language and literacy creations and accomplishments. It is intended for parents and guardians, teachers, literacy specialists, coaches, librarians, and anyone who interacts with young children.",
+      "topics": [
+        "literacy"
+      ],
+      "ageGroups": [
+        "birth-3",
+        "pre-kindergarten"
+      ],
+      "languages": [
+        "english"
+      ],
+      "audiences": [
+        "families",
+        "educators"
+      ],
+      "formats": [
+        "book"
+      ],
+      "provider": "Submitted by PI: Collins",
+      "instructions": "This resource is hosted on an external website. Use the links under Materials to open it in a new tab.",
+      "materials": [
+        {
+          "label": "Book page (NAEYC)",
+          "format": "link",
+          "url": "https://www.naeyc.org/resources/pubs/books/so-much-more-than-abcs-revised-edition",
+          "isPlaceholder": false
+        }
+      ],
+      "isSample": false,
+      "lastReviewed": null
+    },
+    {
+      "id": "legacy-interventions-grieving-classrooms",
+      "title": "Legacy Interventions for Grieving Classrooms",
+      "summary": "An article with classroom activities and lesson plans for supporting grieving classrooms.",
+      "description": "An article with classroom activities and lesson plans for supporting students in kindergarten through grade 2 classrooms that are grieving.",
+      "topics": [
+        "social-emotional"
+      ],
+      "ageGroups": [
+        "kindergarten"
+      ],
+      "languages": [
+        "english"
+      ],
+      "audiences": [
+        "educators"
+      ],
+      "formats": [
+        "article"
+      ],
+      "provider": "Submitted by PI: Boles",
+      "instructions": "A public link to this resource isn't available yet. Contact the submitting PI for a copy.",
+      "materials": [],
+      "isSample": false,
       "lastReviewed": null
     }
   ]
